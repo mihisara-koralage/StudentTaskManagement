@@ -5,12 +5,10 @@
     <meta charset="UTF-8">
     <meta name="viewport" content="width=device-width, initial-scale=1.0">
     <meta name="theme-color" content="#f0f3fb">
-    <meta name="description" content="Modern Folio Library Management Dashboard">
     <title>Folio | Library Management</title>
 
     <link rel="preconnect" href="https://fonts.googleapis.com">
     <link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;600;700&family=Plus+Jakarta+Sans:wght@400;500;600;700;800&display=swap" rel="stylesheet">
-
     <link rel="stylesheet" href="style.css">
 </head>
 <body>
@@ -18,7 +16,7 @@
 <div class="app-shell">
 
     <aside class="sidebar" id="sidebar">
-        <a href="#" class="brand">
+        <a href="#overview" class="brand">
             <span class="brand-icon">📚</span>
             <span>
                 <strong>folio.</strong>
@@ -33,13 +31,14 @@
             <a href="#catalog" class="nav-link">📖 Book Catalog</a>
             <a href="#add-book" class="nav-link">＋ Add a Book</a>
             <a href="#lend-book" class="nav-link">⇄ Borrow & Return</a>
+            <a href="#reserve-book" class="nav-link">◷ Reservations</a>
         </nav>
 
         <div class="sidebar-bottom">
             <div class="sidebar-note">
                 ✦ Every good story deserves a place on the shelf.
             </div>
-            <p>Folio Library System <span>v2.0</span></p>
+            <p>Folio Library System <span>v2.1</span></p>
         </div>
     </aside>
 
@@ -74,10 +73,12 @@
                     </p>
                 </div>
 
-                <a href="#add-book" class="btn btn-primary">＋ Add New Book</a>
+                <a href="#add-book" class="btn btn-primary">
+                    ＋ Add New Book
+                </a>
             </section>
 
-            <!-- STATISTICS -->
+            <!-- DASHBOARD STATISTICS -->
 
             <section class="stats-grid">
 
@@ -117,9 +118,18 @@
                     <p>Past return date</p>
                 </div>
 
+                <div class="stat-card">
+                    <div class="stat-header">
+                        <span>Reservations</span>
+                        <span class="stat-icon purple">◷</span>
+                    </div>
+                    <strong id="stat-reserved">0</strong>
+                    <p>Active reservations</p>
+                </div>
+
             </section>
 
-            <!-- FORMS -->
+            <!-- ADD AND LEND BOOK FORMS -->
 
             <section class="forms-grid">
 
@@ -135,13 +145,15 @@
                     <form id="add-book-form" class="stacked-form">
 
                         <div class="field">
-                            <label>Book Title</label>
-                            <input type="text" id="title" placeholder="Enter book title" required>
+                            <label for="title">Book Title</label>
+                            <input type="text" id="title"
+                                placeholder="Enter book title" required>
                         </div>
 
                         <div class="field">
-                            <label>Author Name</label>
-                            <input type="text" id="author" placeholder="Enter author name" required>
+                            <label for="author">Author Name</label>
+                            <input type="text" id="author"
+                                placeholder="Enter author name" required>
                         </div>
 
                         <button class="btn btn-primary btn-block" type="submit">
@@ -164,7 +176,7 @@
                     <form id="lend-form" class="stacked-form">
 
                         <div class="field">
-                            <label>Library Member</label>
+                            <label for="borrower-name">Library Member</label>
                             <select id="borrower-name" required>
                                 <option value="">Select a member</option>
                                 <option>Alice</option>
@@ -176,7 +188,7 @@
                         </div>
 
                         <div class="field">
-                            <label>Available Book</label>
+                            <label for="select-book">Available Book</label>
                             <select id="select-book" required>
                                 <option value="">Select a book</option>
                             </select>
@@ -191,6 +203,72 @@
 
             </section>
 
+            <!-- NEW FEATURE: BOOK RESERVATION -->
+
+            <section class="card" id="reserve-book">
+
+                <div class="section-heading">
+                    <span class="section-icon purple">◷</span>
+                    <div>
+                        <h2>Reserve a Book</h2>
+                        <p>Reserve books that are currently borrowed.</p>
+                    </div>
+                </div>
+
+                <form id="reservation-form" class="reservation-form">
+
+                    <div class="field">
+                        <label for="reserve-member">Library Member</label>
+
+                        <select id="reserve-member" required>
+                            <option value="">Select a member</option>
+                            <option>Alice</option>
+                            <option>Bob</option>
+                            <option>Charlie</option>
+                            <option>Diana</option>
+                            <option>Ethan</option>
+                        </select>
+                    </div>
+
+                    <div class="field">
+                        <label for="reserve-book-select">Borrowed Book</label>
+
+                        <select id="reserve-book-select" required>
+                            <option value="">Select a book</option>
+                        </select>
+                    </div>
+
+                    <button class="btn btn-primary" type="submit">
+                        Confirm Reservation ↗
+                    </button>
+
+                </form>
+
+                <h3 class="sub-heading">Current Reservations</h3>
+
+                <div class="table-wrap">
+                    <table>
+                        <thead>
+                            <tr>
+                                <th>BOOK TITLE</th>
+                                <th>MEMBER</th>
+                                <th>RESERVED DATE</th>
+                                <th>STATUS</th>
+                                <th>ACTION</th>
+                            </tr>
+                        </thead>
+
+                        <tbody id="reservation-list"></tbody>
+                    </table>
+                </div>
+
+                <div id="reservation-empty" class="catalog-empty" hidden>
+                    <strong>No active reservations</strong>
+                    <p>Reserved books will appear here.</p>
+                </div>
+
+            </section>
+
             <!-- BOOK CATALOG -->
 
             <section class="card catalog-card" id="catalog">
@@ -198,7 +276,10 @@
                 <div class="catalog-header">
                     <div>
                         <p class="eyebrow">YOUR COLLECTION</p>
-                        <h2>Book Catalog <span id="catalog-count">0 books</span></h2>
+                        <h2>
+                            Book Catalog
+                            <span id="catalog-count">0 books</span>
+                        </h2>
                         <p>Browse and manage your books.</p>
                     </div>
 
@@ -209,9 +290,22 @@
                 </div>
 
                 <div class="filters">
-                    <button class="filter-btn active" data-filter="All">All Books</button>
-                    <button class="filter-btn" data-filter="Available">Available</button>
-                    <button class="filter-btn" data-filter="Borrowed">Borrowed</button>
+                    <button class="filter-btn active" data-filter="All">
+                        All Books
+                    </button>
+
+                    <button class="filter-btn" data-filter="Available">
+                        Available
+                    </button>
+
+                    <button class="filter-btn" data-filter="Borrowed">
+                        Borrowed
+                    </button>
+
+                    <button class="filter-btn" data-filter="Reserved">
+                        Reserved
+                    </button>
+
                     <select id="sort-books">
                         <option value="newest">Newest First</option>
                         <option value="title">Title A-Z</option>
@@ -226,6 +320,7 @@
                                 <th>BOOK TITLE</th>
                                 <th>AUTHOR</th>
                                 <th>STATUS / BORROWER</th>
+                                <th>DUE DATE</th>
                                 <th>ACTION</th>
                             </tr>
                         </thead>
@@ -249,7 +344,7 @@
     </main>
 </div>
 
-<div id="toast" class="toast"></div>
+<div id="toast" class="toast" role="status"></div>
 
 <script src="script.js"></script>
 
